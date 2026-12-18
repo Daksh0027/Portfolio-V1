@@ -127,9 +127,6 @@ export function Footer() {
           <a key={href} href={href}>{label}</a>
         ))}
         <a href="/resume.pdf" data-testid="footer-resume-link" download="Daksh-Shastri-Resume.pdf">Résumé ↓</a>
-        <a href="/portfolio-source.zip" data-testid="contact-download-cta" download="daksh-shastri-portfolio-source.zip">
-          Portfolio source ↓
-        </a>
       </nav>
       <a className="footer-email" href={`mailto:${email}`}>{email}</a>
       <span className="copyright">©DS 2026</span>
