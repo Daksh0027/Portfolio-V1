@@ -92,12 +92,14 @@ a.micro:hover,
 .site-wordmark span {
   overflow: hidden;
   max-width: 0;
-  transition: max-width .55s cubic-bezier(.22, 1, .36, 1);
+  visibility: hidden;
+  transition: max-width .55s cubic-bezier(.22, 1, .36, 1), visibility .55s;
 }
 
 .site-wordmark:hover span,
 .site-wordmark:focus-visible span {
   max-width: 5em;
+  visibility: visible;
 }
 
 .site-wordmark span:first-child { margin-right: .12em; }
