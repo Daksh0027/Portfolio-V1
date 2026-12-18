@@ -5,26 +5,24 @@ import Lenis from "lenis";
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
-      infinite: false,
-    });
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    let lenis: Lenis | undefined;
+    function syncMotion() {
+      lenis?.destroy();
+      if (motion.matches) {
+        lenis = new Lenis({
+          autoRaf: true,
+          autoToggle: true,
+          duration: 1.1,
+          stopInertiaOnNavigate: true,
+        });
+      }
     }
-
-    requestAnimationFrame(raf);
-
+    syncMotion();
+    motion.addEventListener("change", syncMotion);
     return () => {
-      lenis.destroy();
+      motion.removeEventListener("change", syncMotion);
+      lenis?.destroy();
     };
   }, []);
 
