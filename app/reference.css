@@ -284,7 +284,7 @@ a.micro:hover,
 #projects { font-size: 14.35cqw; }
 #skills { font-size: 19.4cqw; }
 #about { font-size: 17.45cqw; }
-#connect { font-size: 18.05cqw; }
+#contact-title { font-size: 18.05cqw; }
 
 .project-list {
   display: grid;
@@ -710,30 +710,33 @@ a.micro:hover,
 
 /* Contact and footer */
 .contact-section {
+  --rule: rgb(255 255 255 / 11%);
   position: relative;
-  padding: min(36vw, 480px) 0 min(43vw, 760px);
+  padding: clamp(76px, 13svh, 176px) 0 clamp(132px, 20svh, 290px);
   background:
-    linear-gradient(transparent 58%, #000 99%),
-    radial-gradient(ellipse 58% 30% at 90% 47%, #ffb372, transparent),
-    radial-gradient(ellipse 74% 38% at 54% 53%, #ff7900, #f54c00 57%, transparent 100%),
-    radial-gradient(ellipse 67% 34% at 7% 49%, #ff6300, #881300 65%, transparent 100%);
+    linear-gradient(to bottom, #000 0%, transparent 12% 58%, #1b0904 91%, #000),
+    var(--grid),
+    radial-gradient(ellipse 60% 44% at 97% 53%, #ffb57c 5%, #ff995630 73%, transparent 100%),
+    radial-gradient(ellipse 72% 46% at 48% 43%, #ff750f 12%, #f35508 56%, transparent 100%),
+    linear-gradient(155deg, #1e0504 8%, #741905 33%, #c63709 54%, #8e330e 74%, #1b0804 95%);
 }
 
 .contact-actions {
   display: grid;
   justify-items: center;
-  margin: 12vw auto 0;
-  gap: clamp(32px, 4vw, 80px);
+  margin: clamp(58px, 10.5svh, 144px) auto 0;
+  gap: clamp(28px, 4svh, 48px);
 }
 
 .contact-cta {
-  display: inline-flex;
-  padding: .25em;
-  border: 1px solid #ffebd842;
-  border-radius: .82em;
-  background: #95270414;
-  box-shadow: inset 0 2px 6px #81240438, 0 12px 30px #9027001f;
-  font-size: 6.2vw;
+  display: grid;
+  width: min(calc(100% - 2 * var(--gutter)), 69vw, 856px);
+  padding: clamp(8px, 1.3vw, 19px);
+  border: 1px solid #ffe1c351;
+  border-radius: clamp(23px, 3.5vw, 58px);
+  background: #68270b1a;
+  box-shadow: inset 0 1px 4px #73290e54, 0 18px 52px #7a250f24;
+  font-size: clamp(2rem, 5.15vw, 4.625rem);
   line-height: 1;
   font-weight: 600;
   letter-spacing: -.045em;
@@ -742,19 +745,27 @@ a.micro:hover,
 }
 
 .contact-cta span {
-  display: block;
-  padding: .84em 1.04em .92em;
-  border-radius: .57em;
-  color: #c53b00;
-  background: linear-gradient(#fff6ef 35%, #ffca9c);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .42em;
+  min-height: clamp(122px, 17svh, 218px);
+  padding: .44em .3em;
+  border-radius: clamp(16px, 2.7vw, 43px);
+  color: #a63813;
+  background: linear-gradient(#fff7ef 25%, #ffe7d3 74%, #ffa66e);
   box-shadow:
-    0 2px 1px #fffc inset,
-    0 -.2em .48em #ff7c27b3 inset,
-    0 -.064em #fa6f1e99 inset,
-    0 .18em .36em #af310685,
-    0 .34em .8em #82240055;
-  text-shadow: 0 2px 0 #fff;
+    0 1px 1px #fff inset,
+    0 0 .34em #ff986d75 inset,
+    0 -.06em #e57947c9 inset,
+    0 .22em .56em #8f2c1252;
+  text-shadow: 0 1px 0 #fff;
   transition: transform .25s, filter .25s;
+}
+
+.contact-cta b {
+  font-size: .53em;
+  font-weight: 500;
 }
 
 .contact-cta:hover {
@@ -1037,9 +1048,9 @@ a.micro:hover,
   .achievements dl > div:last-child { text-align: left; }
   .achievements > p { max-width: 34ch; }
 
-  .contact-section { padding: 55vw 0 64vw; }
-  .contact-actions { margin-top: 20vw; }
-  .contact-cta { font-size: 8.3vw; }
+  .contact-section { padding: clamp(72px, 13svh, 112px) 0 clamp(140px, 26svh, 218px); }
+  .contact-cta { width: min(88%, 520px); font-size: clamp(1.4rem, 7.2vw, 2.65rem); }
+  .contact-cta span { min-height: clamp(80px, 13svh, 120px); }
   .contact-section .heading-index span:nth-child(even) { display: none; }
   .site-footer {
     min-height: 50svh;

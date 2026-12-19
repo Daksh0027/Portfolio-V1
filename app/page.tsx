@@ -68,19 +68,19 @@ function About() {
 
 function Contact() {
   return (
-    <section className="contact-section" aria-labelledby="connect">
+    <section id="connect" className="contact-section" aria-labelledby="contact-title">
       <div className="section-heading">
-        <h2 id="connect" className="display-title" data-reveal>Get in Touch</h2>
+        <h2 id="contact-title" className="display-title" data-reveal>Get in Touch</h2>
         <div className="heading-index micro" aria-hidden="true">
           {Array.from({ length: 6 }, (_, index) => <span key={index}>Let’s chat</span>)}
         </div>
       </div>
       <div className="contact-actions" data-reveal>
         <a className="contact-cta" href={`mailto:${email}`}>
-          <span>Send me an email</span>
+          <span>Send me an email <b aria-hidden="true">↗</b></span>
         </a>
         <a className="micro" data-testid="contact-resume-cta" href="/resume.pdf" download="Daksh-Shastri-Resume.pdf">
-          Download résumé ↓
+          Download Resume ↓
         </a>
       </div>
     </section>

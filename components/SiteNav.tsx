@@ -107,7 +107,7 @@ export default function SiteNav() {
           </nav>
           <div className="menu-contact micro">
             <a href={`mailto:${email}`}>{email}</a>
-            <a href="/resume.pdf" download="Daksh-Shastri-Resume.pdf">Résumé ↓</a>
+            <a href="/resume.pdf" download="Daksh-Shastri-Resume.pdf">Resume ↓</a>
           </div>
           <SocialLinks />
         </div>
@@ -126,7 +126,7 @@ export function Footer() {
         {sections.map(({ label, href }) => (
           <a key={href} href={href}>{label}</a>
         ))}
-        <a href="/resume.pdf" data-testid="footer-resume-link" download="Daksh-Shastri-Resume.pdf">Résumé ↓</a>
+        <a href="/resume.pdf" data-testid="footer-resume-link" download="Daksh-Shastri-Resume.pdf">Resume ↓</a>
       </nav>
       <a className="footer-email" href={`mailto:${email}`}>{email}</a>
       <span className="copyright">©DS 2026</span>
