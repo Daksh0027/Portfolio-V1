@@ -4,8 +4,8 @@ const portrait = `<!doctype html>
   <head>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <style>
-      body { margin: 0; overflow: hidden; }
-      spline-viewer { display: block; width: 100vw; height: 100vh; }
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+      spline-viewer { display: block; width: 100%; height: 100%; }
     </style>
     <script type="module" src="https://cdn.spline.design/@splinetool/viewer@2.0.93/build/spline-viewer.js"></script>
   </head>
