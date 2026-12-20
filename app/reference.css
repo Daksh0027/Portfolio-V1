@@ -128,39 +128,36 @@ a.micro:hover,
 }
 
 .amber-flow {
+  --horizon: clamp(420px, 80svh, 717px);
+  --half-wave: clamp(150px, 17vw, 320px);
+  --glow: max(100svh, 50vw, 530px);
+  --spread: clamp(310px, 51svh, 510px);
   position: absolute;
   inset: 0 0 -20vw;
   pointer-events: none;
   overflow: hidden;
-  background: linear-gradient(#000 42%, #280300 50%, #b52700 62%, #ff6700 75%, #fff 99%);
+  background: linear-gradient(#000 calc(var(--horizon) + .78 * var(--half-wave)),
+    #a72310 calc(var(--horizon) + .86 * var(--half-wave)));
 }
 
-.amber-wave,
+.amber-wave {
+  position: absolute;
+  top: calc(var(--horizon) - var(--half-wave));
+  width: 100%;
+  height: calc(2 * var(--half-wave));
+  filter: blur(14px);
+  mask-image: linear-gradient(black 93%, transparent);
+}
+
 .amber-light {
   position: absolute;
-  width: 116%;
-  left: -8%;
-  height: 73%;
-  top: 10%;
+  inset: 0;
   background:
-    radial-gradient(ellipse 47% 58% at 79% 71%, #ff7300 1%, #fc5900 22%, #ba2800 46%, #650e00 63%, transparent 97%),
-    radial-gradient(ellipse 38% 52% at 4% 77%, #ff6300 8%, #bd2b00 45%, #580900 68%, transparent 100%);
-  animation: flow 13s ease-in-out alternate infinite;
-}
-
-.amber-light {
-  inset: auto -12% 0;
-  width: auto;
-  height: 52%;
-  background:
-    radial-gradient(ellipse 57% 32% at 35% 43%, #ff6f08 8%, transparent 100%),
-    radial-gradient(ellipse 42% 32% at 90% 44%, #ff790b 5%, transparent 100%),
-    linear-gradient(transparent, #ff6a05 42%, #fff 97%);
-}
-
-@keyframes flow {
-  from { transform: translate(-3%, 2%) scale(1.03); }
-  to { transform: translate(4%, -3%) scale(1.1, 1.03); }
+    linear-gradient(transparent calc(var(--glow) - 6svh), #ff7105 calc(var(--glow) + 12svh), #fff calc(100% - 5vw)),
+    radial-gradient(ellipse 52% var(--spread) at 83% var(--glow),
+      #ff7200 5%, #ff6900f5 23%, #ff4e00d9 42%, #ff36008c 64%, #ff250029 85%, transparent),
+    radial-gradient(ellipse 61% var(--spread) at -5% calc(var(--glow) + 4svh),
+      #ff7100, #ff5b00ed 28%, #ff4200af 52%, #ff320064 74%, transparent);
 }
 
 .grid-lines {
@@ -988,12 +985,25 @@ a.micro:hover,
   .hero-statement { font-size: 9.4vw; }
   .hero-meta { font-size: clamp(.55rem, 2.48vw, .72rem); }
   .grid-lines { mask-image: linear-gradient(black 44%, transparent 86%); }
-  .amber-wave { top: 32%; height: 56%; }
+  .amber-wave { display: none; }
   .amber-flow {
     inset: 0 0 -28vw;
-    background: linear-gradient(#000 60%, #8e1600 72%, #ff6d00 80%, #fff 100%);
+    background: #000;
   }
-  .amber-light { height: 33%; }
+  .amber-light {
+    bottom: 28vw;
+    background:
+      linear-gradient(transparent 74%, #ff6900 88%, #ffbe8c 100%),
+      radial-gradient(ellipse 52% 24% at 83% 81%, #ff6900 10%, #e54500 32%, #861100 60%, #1a0100 86%, transparent),
+      radial-gradient(ellipse 55% 24% at -6% 86%, #ff6900 10%, #db4000 36%, #801100 62%, #200200 86%, transparent);
+  }
+  .amber-flow::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 28vw;
+    background: linear-gradient(#ffbe8c, #fff);
+  }
   .works-section { background: linear-gradient(transparent, #fff 27vw); }
   .project-list { gap: 64px; margin-top: 48px; }
   .project-row { grid-template-columns: 1fr; gap: 16px; }
