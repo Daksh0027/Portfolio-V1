@@ -93,12 +93,6 @@ export default function Portfolio() {
   useEffect(() => {
     const motion = gsap.matchMedia();
     motion.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.timeline({ defaults: { ease: "power3.out" } })
-        .from(".grid-lines span", { scaleY: 0, transformOrigin: "top", duration: 1.2, stagger: 0.08 })
-        .from(".site-nav a", { y: -8, stagger: 0.05, duration: 0.55 }, 0)
-        .from(".hero-name span", { yPercent: 85, opacity: 0, stagger: 0.09, duration: 0.95 }, 0.1)
-        .from(".hero-statement, .hero-meta", { y: 18, opacity: 0, stagger: 0.13, duration: 0.8 }, 0.42);
-
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
         gsap.from(element, {
           y: element.id ? 0 : 28,
@@ -114,6 +108,9 @@ export default function Portfolio() {
 
   return (
     <div ref={pageRef} className="portfolio-page">
+      <div className="opening-curtain" aria-hidden="true">
+        <span /><span /><span /><span /><span />
+      </div>
       <a className="skip-link" href="#projects">Skip to work</a>
       <SiteNav />
       <main id="top">
