@@ -116,14 +116,13 @@ export default function Portfolio() {
       <main id="top">
         <section className="hero-section" aria-labelledby="hero-title">
           <AmberFlow />
-          <div className="grid-lines" aria-hidden="true">
-            <span /><span /><span /><span />
-          </div>
           <h1 id="hero-title" className="hero-name" aria-label="Daksh Shastri">
             <span>Daksh</span>{" "}<span>Shastri</span>
           </h1>
           <div className="hero-content">
-            <p className="hero-statement">Thoughtful <em>interfaces</em><br />for the real world.</p>
+            <p className="hero-statement">
+              I build thoughtful <em>interfaces</em>{" "}<br />for real&#8209;world applications.
+            </p>
             <div className="hero-meta micro">
               <span>©2026</span>
               <a href={`mailto:${email}`}>Based in Delhi, India</a>
@@ -132,13 +131,14 @@ export default function Portfolio() {
           </div>
         </section>
         <StickyWorks projects={stickyProjects} />
-        <div className="dark-sections">
-          <Capabilities />
-          <About />
-          <Contact />
-        </div>
+        <Capabilities />
+        <About />
+        <Contact />
       </main>
       <Footer />
+      <div className="grid-lines" aria-hidden="true">
+        <span /><span /><span /><span />
+      </div>
     </div>
   );
 }

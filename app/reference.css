@@ -3,13 +3,6 @@
 .case-study-page {
   --gutter: max(1.05%, 12px);
   --columns: 19% repeat(3, minmax(0, 1fr)) 19%;
-  --rule: rgb(255 255 255 / 19%);
-  --grid: linear-gradient(to right,
-    transparent 19%, var(--rule) 19% calc(19% + 1px),
-    transparent calc(19% + 1px) 39.67%, var(--rule) 39.67% calc(39.67% + 1px),
-    transparent calc(39.67% + 1px) 60.33%, var(--rule) 60.33% calc(60.33% + 1px),
-    transparent calc(60.33% + 1px) 81%, var(--rule) 81% calc(81% + 1px),
-    transparent calc(81% + 1px));
   background: #000;
   color: white;
   overflow: clip;
@@ -178,23 +171,81 @@ a.micro:hover,
   }
 }
 
+/* The same four rules run behind the gradients and over the sticky black About header. */
+.grid-lines {
+  position: fixed;
+  inset: 0 19%;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  mask-image: linear-gradient(to top,
+    transparent, #0002 80px, #0005 120px, #000a 135px, black 150px);
+}
+
+.grid-lines span {
+  width: 1px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 17%);
+}
+
+@media (max-width: 809px) {
+  .grid-lines {
+    opacity: .7;
+    mask-image: linear-gradient(transparent 60px, black 64px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grid-lines span::before {
+    content: "";
+    display: block;
+    height: 52%;
+    background: linear-gradient(transparent, #ababab);
+    opacity: .34;
+    animation: grid-sweep 8.5s linear 2s infinite backwards;
+  }
+
+  .grid-lines span:first-child::before,
+  .grid-lines span:last-child::before { animation-delay: 2.43s; }
+
+  @keyframes grid-sweep {
+    0% { transform: translateY(calc(-100% - 530px)); }
+    28%, 100% { transform: translateY(calc(100dvh + 200px)); }
+  }
+}
+
+.hero-section,
+.works-section,
+.capabilities-section,
+.contact-section,
+.site-footer { z-index: 2; }
+
 /* Intro and the continuous transition into work */
 .hero-section {
   position: relative;
-  height: max(135svh, 69vw, 660px);
+  height: max(93svh + 305px, 42vw, 770px);
   container-type: inline-size;
 }
 
 .amber-flow {
   --horizon: clamp(420px, 80svh, 717px);
   --half-wave: clamp(150px, 17vw, 320px);
-  --glow: max(100svh, 50vw, 530px);
-  --spread: clamp(310px, 51svh, 510px);
+  --glow: max(91svh, 530px);
+  --spread: clamp(310px, 50svh, 530px);
   position: absolute;
   inset: 0 0 -20vw;
   pointer-events: none;
   overflow: hidden;
-  background: linear-gradient(#000 calc(var(--horizon) + .78 * var(--half-wave)),
+}
+
+/* Blend the wave and its solid base together before letting the grid show through. */
+.amber-surface {
+  position: absolute;
+  inset: 0;
+  opacity: .8;
+  filter: brightness(1.25);
+  background: linear-gradient(transparent calc(var(--horizon) + .78 * var(--half-wave)),
     #a72310 calc(var(--horizon) + .86 * var(--half-wave)));
 }
 
@@ -211,23 +262,14 @@ a.micro:hover,
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(transparent calc(var(--glow) - 6svh), #ff7105 calc(var(--glow) + 12svh), #fff calc(100% - 5vw)),
+    radial-gradient(ellipse 115% clamp(340px, 24vw, 650px) at 49% calc(100% - 5vw),
+      #fff 10%, #ffffffeb 30%, #ffffffaf 49%, #ffffff61 67%, #ffffff17 85%, transparent),
+    linear-gradient(transparent calc(var(--glow) - 8svh), #ff7500 calc(var(--glow) + 14svh)),
     radial-gradient(ellipse 52% var(--spread) at 83% var(--glow),
       #ff7200 5%, #ff6900f5 23%, #ff4e00d9 42%, #ff36008c 64%, #ff250029 85%, transparent),
-    radial-gradient(ellipse 61% var(--spread) at -5% calc(var(--glow) + 4svh),
+    radial-gradient(ellipse 61% var(--spread) at -5% calc(var(--glow) + 6svh),
       #ff7100, #ff5b00ed 28%, #ff4200af 52%, #ff320064 74%, transparent);
 }
-
-.grid-lines {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: var(--columns);
-  mask-image: linear-gradient(black 42%, transparent 73%);
-  pointer-events: none;
-}
-
-.grid-lines span { border-right: 1px solid var(--rule); }
 
 .hero-name,
 .display-title {
@@ -256,9 +298,8 @@ a.micro:hover,
 
 .hero-content {
   position: absolute;
-  top: 46.5%;
-  left: 19%;
-  padding-left: 2px;
+  top: clamp(335px, 60.5svh + 9.2vw - 97px, 78%);
+  left: calc(19% - 3px);
   width: max-content;
 }
 
@@ -271,7 +312,10 @@ a.micro:hover,
 }
 
 .hero-statement {
-  font-size: clamp(2.5rem, 4.6vw, 8rem);
+  font-size: min(5.9vw, 46px);
+  line-height: .94;
+  letter-spacing: -.01em;
+  color: #fff2ec;
 }
 
 .hero-meta,
@@ -282,7 +326,8 @@ a.micro:hover,
 }
 
 .hero-meta {
-  margin-top: .65em;
+  margin-top: .32em;
+  font-size: 12px;
   color: #ffefe9;
 }
 
@@ -313,23 +358,27 @@ a.micro:hover,
 }
 
 .works-section {
+  --work-gap: clamp(90px, 10vw, 200px);
   position: relative;
   color: #080808;
   background: linear-gradient(transparent, #fff 18vw);
-  padding-bottom: clamp(90px, 10vw, 200px);
+  padding-bottom: var(--work-gap);
 }
 
-/* A soft leading edge on content entering at the bottom of the screen. */
+/* Keep the sticky blur inside the white space below the final project. */
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-  .works-section::after,
-  .capabilities-section::after,
-  .about-section::after {
+  .works-section {
+    --blur-height: min(15vh, var(--work-gap) - 32px);
+    padding-bottom: 32px;
+  }
+
+  .works-section::after {
     content: "";
     display: block;
     position: sticky;
     bottom: 0;
-    height: 12vh;
-    margin-bottom: -12vh;
+    height: var(--blur-height);
+    margin-top: calc(var(--work-gap) - var(--blur-height) - 32px);
     backdrop-filter: blur(7px);
     mask-image: linear-gradient(transparent, black);
     pointer-events: none;
@@ -508,7 +557,11 @@ a.micro:hover,
   background: linear-gradient(125deg, #ffffff19, transparent 52%);
 }
 
-#greppa .project-device::after {
+#klip .device-screen {
+  aspect-ratio: 720 / 448;
+}
+
+#klip .project-device::after {
   content: "";
   position: absolute;
   left: -11%;
@@ -543,12 +596,7 @@ a.micro:hover,
   box-shadow: 0 0 2px 1px #605e7e, 1.5vw 1.5vw 3vw #09081593;
 }
 
-/* Dark sections share one set of column rules. */
-.dark-sections,
-.site-footer {
-  background-image: var(--grid);
-}
-
+/* Capabilities */
 .capabilities-section {
   position: relative;
   isolation: isolate;
@@ -638,7 +686,7 @@ a.micro:hover,
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--grid), #000;
+  background: #000;
   padding-bottom: 1.2vw;
 }
 
@@ -738,7 +786,6 @@ a.micro:hover,
   position: relative;
   padding: 2vw var(--gutter) 4vw;
   margin-top: 13vw;
-  border-top: 1px solid #ffffff30;
 }
 
 .achievements dl {
@@ -765,12 +812,19 @@ a.micro:hover,
 
 /* Contact and footer */
 .contact-section {
-  --rule: rgb(255 255 255 / 11%);
   position: relative;
+  isolation: isolate;
   padding: clamp(76px, 13svh, 176px) 0 clamp(132px, 20svh, 290px);
+}
+
+.contact-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  mask-image: linear-gradient(transparent, #0008 15%, #000e 32%, black 44% 55%,
+    #000e 66%, #0008 78%, #0002 93%, transparent);
   background:
-    linear-gradient(to bottom, #000 0%, transparent 12% 58%, #1b0904 91%, #000),
-    var(--grid),
     radial-gradient(ellipse 60% 44% at 97% 53%, #ffb57c 5%, #ff995630 73%, transparent 100%),
     radial-gradient(ellipse 72% 46% at 48% 43%, #ff750f 12%, #f35508 56%, transparent 100%),
     linear-gradient(155deg, #1e0504 8%, #741905 33%, #c63709 54%, #8e330e 74%, #1b0804 95%);
@@ -832,13 +886,13 @@ a.micro:hover,
 
 .site-footer {
   position: relative;
+  background: linear-gradient(transparent, rgb(0 0 0 / 42%) 48px);
   display: grid;
   grid-template-columns: 46.5% 24% 29.5%;
   grid-template-rows: 1fr auto;
   min-height: max(65svh, 35vw);
   align-items: start;
   padding: 2vw var(--gutter) 1vw;
-  border-top: 1px solid #ffffff1a;
   line-height: 1.7;
 }
 
@@ -936,10 +990,18 @@ a.micro:hover,
 
 .case-study-page section p + p { margin-top: 1em; }
 
-@media (min-aspect-ratio: 2/1) and (min-width: 761px) {
-  .hero-section { height: max(132svh, 51vw); }
-  .hero-content { top: 43%; }
-  .hero-statement { font-size: 4vw; }
+@media (min-width: 761px) {
+  #projects {
+    font-size: 14.4cqw;
+    margin-left: .67%;
+    line-height: .81;
+    color: #000;
+  }
+  .works-section .heading-index {
+    font-size: 12px;
+    margin: 8px 10px 0;
+  }
+  .works-section { background: linear-gradient(transparent, white min(15vw, 360px)); }
 }
 
 @media (max-width: 1000px) {
@@ -1038,16 +1100,13 @@ a.micro:hover,
   .hero-content {
     top: 50%;
     left: var(--gutter);
-    padding-left: 0;
+    max-width: calc(100% - 2 * var(--gutter));
   }
-  .hero-statement { font-size: 9.4vw; }
+  .hero-statement { font-size: min(8.2vw, 32px); text-wrap: balance; }
+  .hero-statement br { display: none; }
   .hero-meta { font-size: clamp(.55rem, 2.48vw, .72rem); }
-  .grid-lines { mask-image: linear-gradient(black 44%, transparent 86%); }
-  .amber-wave { display: none; }
-  .amber-flow {
-    inset: 0 0 -28vw;
-    background: #000;
-  }
+  .amber-surface { display: none; }
+  .amber-flow { inset: 0 0 -28vw; }
   .amber-light {
     bottom: 28vw;
     background:

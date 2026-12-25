@@ -8,13 +8,14 @@ const baseColor = "#a72310";
 // Heights are in a 640-unit band centered on the horizon.
 function surface(x: number, time: number) {
   const phase = Math.PI * x;
-  return 320
-    - 55 * Math.cos(time * 0.39)
-    + 56 * Math.cos(phase - time * 0.5)
-    - 29 * Math.cos(2 * phase + time * 0.61)
-    - 56 * Math.cos(3 * phase - time * 0.55)
-    - 42 * Math.cos(4 * phase + time * 0.7)
-    + 9 * Math.cos(5 * phase + time * 0.9);
+  return 324
+    + 36 * Math.sin(time * 0.56)
+    + 53 * Math.cos(phase - time * 0.48)
+    + 65 * Math.cos(2 * phase + time * 0.53)
+    - 25 * Math.cos(3 * phase - time * 0.65)
+    - 29 * Math.cos(4 * phase + time * 0.71)
+    + 8 * Math.cos(6 * phase - time * 0.77)
+    + 7 * Math.cos(7 * phase + time * 0.62);
 }
 
 function paintWave(ctx: CanvasRenderingContext2D, time: number) {
@@ -40,8 +41,8 @@ function paintWave(ctx: CanvasRenderingContext2D, time: number) {
   ctx.fillRect(0, 0, 640, 640);
 
   ctx.globalAlpha = 0.8 + 0.2 * Math.cos(time * 0.55);
-  ctx.translate(146 + 82 * Math.sin(time * 0.44), 445 + 45 * Math.sin(time * 0.56));
-  ctx.transform(1, 0, -0.45, 1.5, 0, 0);
+  ctx.translate(103 + 104 * Math.sin(time * 0.44), 403 + 65 * Math.sin(time * 0.56));
+  ctx.transform(0.93, 0, -0.58, 1.25, 0, 0);
   const amber = ctx.createRadialGradient(0, 0, 0, 0, 0, 175);
   amber.addColorStop(0, "#ab641f");
   amber.addColorStop(0.35, "#aa5619");
@@ -98,7 +99,9 @@ export default function AmberFlow() {
 
   return (
     <div className="amber-flow" data-testid="amber-flow" aria-hidden="true">
-      <canvas ref={wave} className="amber-wave" width={640} height={320} />
+      <div className="amber-surface">
+        <canvas ref={wave} className="amber-wave" width={640} height={320} />
+      </div>
       <div className="amber-light" />
     </div>
   );

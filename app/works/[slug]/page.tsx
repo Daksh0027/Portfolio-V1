@@ -32,7 +32,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <p>{project?.blurb ?? study.description}</p>
         {project && (
           <a className="micro" href={project.url} target="_blank" rel="noopener noreferrer">
-            {project.linkLabel === "GitHub" ? "GitHub profile" : "Live site"} ↗
+            {project.linkLabel} ↗
           </a>
         )}
       </header>

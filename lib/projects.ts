@@ -1,7 +1,5 @@
 import type { StaticImageData } from "next/image";
-import greppaHome from "@/public/assets/Greppa/Screenshot 2026-10-19 201844.png";
-import greppaGraph from "@/public/assets/Greppa/Screenshot 2026-10-19 203308.png";
-import greppaSearch from "@/public/assets/Greppa/Screenshot 2026-10-19 203620.png";
+import klipPalette from "@/public/assets/Klip/palette.png";
 import omniHome from "@/public/assets/Omni/Screenshot 2026-10-19 205557.png";
 import omniWorkspace from "@/public/assets/Omni/Screenshot 2026-10-19 205711.png";
 import omniChat from "@/public/assets/Omni/Screenshot 2026-10-19 205732.png";
@@ -24,20 +22,18 @@ export type StickyProject = {
 
 export const stickyProjects: StickyProject[] = [
   {
-    slug: "greppa",
-    name: "Greppa",
-    category: "AI / DevTools",
-    summary: "A code search tool that answers questions about large repositories and points to the exact files and lines behind each answer.",
-    stack: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "Gemini"],
+    slug: "klip",
+    name: "Klip",
+    category: "Windows utility",
+    summary: "A Windows clipboard manager that lets you search text, file paths, and words in screenshots, then paste the result back into your app.",
+    stack: ["Rust", "Win32", "SQLite", "Windows OCR"],
     year: "2026",
     linkLabel: "GitHub",
     blurb:
-      "Large-repository code intelligence engine. Indexes codebases with tree-sitter AST parsing into a symbol graph, ranks files with PageRank centrality, and answers questions via hybrid retrieval and a multi-step agent loop with file/line citations. FastAPI, Next.js 14, PostgreSQL/pgvector, Redis, Gemini.",
-    url: "https://github.com/Daksh0027",
+      "Klip is a local clipboard history app for Windows. Press Ctrl+Shift+V to open the search palette, type the start of a word, and press Enter to paste the selected item into the app you came from. On Windows x64, local OCR makes text in screenshots searchable too. The palette follows the system theme, accent color, and contrast settings.",
+    url: "https://github.com/Daksh0027/Klip",
     images: [
-      { src: greppaHome, caption: "Greppa landing page" },
-      { src: greppaGraph, caption: "Repository symbol graph" },
-      { src: greppaSearch, caption: "Code search with source citations" },
+      { src: klipPalette, caption: "Klip’s clipboard history palette with sample entries" },
     ],
   },
   {
